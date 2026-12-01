@@ -1,0 +1,18 @@
+# Bonus-PartC
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inmo-scene-colors"
+version = "0.1.0"
+description = "Measure INMO JPEG streaming and color analysis in standalone field trials."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26,<3", "Pillow>=10.4,<13", "websockets>=14,<17"]
+
+[project.scripts]
+scene-colors-trial = "scene_colors.experiment:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,2 @@
+event,start_frame_count,end_frame_count,received_frames,duration_s,received_fps,wlan0_rx_bytes_delta,wlan0_rx_kbps
+pixel_counter_window,1728,2046,318,32.77,9.704,9962893,2432.198

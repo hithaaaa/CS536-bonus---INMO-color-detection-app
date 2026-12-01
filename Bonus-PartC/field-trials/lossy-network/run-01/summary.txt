@@ -1,0 +1,10 @@
+scenario: lossy-network
+run: 01
+duration_s: 77.02
+received_frames: 771
+received_fps: 10.01
+wlan0_rx_bytes_delta: 23527290
+wlan0_rx_kbps: 2443.759
+condition: Pixel INPUT random drop probability 2%, matched to Air2 source [Air2 IP] and TCP port 8080.
+analysis: Pixel only; no laptop JPEG processing
+limits: aggregate frame counters; Wi-Fi RX is device-wide

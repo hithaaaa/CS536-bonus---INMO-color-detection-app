@@ -1,0 +1,10 @@
+scenario: added-delay
+run: 01
+duration_s: 32.77
+received_frames: 318
+received_fps: 9.704
+wlan0_rx_bytes_delta: 9962893
+wlan0_rx_kbps: 2432.198
+condition: Pixel wlan0 egress netem delay 100 ms on all five TX queues; this delays Pixel-to-Air2 traffic (TCP ACK/return direction).
+analysis: Pixel only; no laptop JPEG processing
+limits: aggregate frame counters; Wi-Fi RX is device-wide

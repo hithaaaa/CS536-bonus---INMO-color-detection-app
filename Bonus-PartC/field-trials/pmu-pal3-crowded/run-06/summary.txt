@@ -1,0 +1,9 @@
+﻿scenario: pmu-pal3-crowded
+run: 6
+duration_s: 33.26
+received_frames: 319
+received_fps: 9.591
+wlan0_rx_bytes_delta: 11233255
+wlan0_rx_kbps: 2701.925
+analysis: Pixel only; no laptop JPEG processing
+limits: aggregate counters only; device-wide RX total

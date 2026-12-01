@@ -1,0 +1,10 @@
+scenario: limited-bandwidth
+run: 01
+duration_s: 79.15
+received_frames: 725
+received_fps: 9.16
+wlan0_rx_bytes_delta: 23099285
+wlan0_rx_kbps: 2334.735
+condition: Pixel INPUT byte-rate hashlimit at 250 kB/s (about 2 Mbit/s), 500 kB burst, matched to Air2 source [Air2 IP] and TCP port 8080.
+analysis: Pixel only; no laptop JPEG processing
+limits: aggregate frame counters; Wi-Fi RX is device-wide

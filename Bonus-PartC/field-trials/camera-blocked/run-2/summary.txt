@@ -1,0 +1,34 @@
+schema_version: 1
+scenario: home-near-router
+run: 2
+network_notes: Home Wi-Fi baseline; devices near router
+started_at_epoch_s: 1794951753.516
+duration_s: 60.317
+completed_requested_duration: True
+received_frames: 476
+valid_jpeg_frames: 476
+analyzed_frames: 476
+invalid_frames: 0
+analysis_queue_drops: 0
+bytes_received: 8624306
+throughput_kbps: 1143.859
+received_fps: 7.892
+analyzed_fps: 7.892
+valid_jpeg_rate_percent: 100.0
+analysis_success_rate_percent: 100.0
+stall_threshold_s: 1
+stall_count: 5
+stall_gaps_ms: {'count': 5, 'mean': 2630.892, 'median': 1608.671, 'p95': 6192.295, 'max': 7267.728}
+interarrival_ms: {'count': 475, 'mean': 126.08, 'median': 96.327, 'p95': 255.86, 'max': 7267.728}
+jitter_ms: {'count': 474, 'mean': 121.278, 'median': 39.259, 'p95': 422.365, 'max': 7230.536}
+queue_delay_ms: {'count': 476, 'mean': 37.241, 'median': 0.058, 'p95': 254.185, 'max': 573.275}
+jpeg_decode_ms: {'count': 476, 'mean': 2.986, 'median': 2.715, 'p95': 4.126, 'max': 46.638}
+color_analysis_ms: {'count': 476, 'mean': 38.724, 'median': 34.805, 'p95': 64.685, 'max': 102.469}
+receiver_processing_ms: {'count': 476, 'mean': 41.711, 'median': 37.305, 'p95': 69.079, 'max': 106.208}
+palette_change_rgb: {'count': 475, 'mean': 1.207, 'median': 1.0, 'p95': 2.3, 'max': 3.317}
+connection_attempts: 1
+disconnects: 0
+
+Latency metrics are laptop receiver-side decode/analysis timings.
+The JPEG-only relay protocol has no glasses capture timestamp, so true camera-to-laptop latency is not reported.
+Use a visible clock/flash test or add sender timestamps before making an end-to-end latency claim.

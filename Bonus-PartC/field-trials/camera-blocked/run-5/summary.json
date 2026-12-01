@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "scenario": "camera-blocked",
+  "run": "5",
+  "url": "ws://127.0.0.1:18080/view",
+  "network_notes": "Home Wi-Fi baseline; devices near router",
+  "started_at_epoch_s": 1794951938.605,
+  "duration_s": 60.236,
+  "completed_requested_duration": true,
+  "received_frames": 565,
+  "valid_jpeg_frames": 565,
+  "analyzed_frames": 565,
+  "invalid_frames": 0,
+  "analysis_queue_drops": 0,
+  "bytes_received": 10425903,
+  "throughput_kbps": 1384.681,
+  "received_fps": 9.38,
+  "analyzed_fps": 9.38,
+  "valid_jpeg_rate_percent": 100.0,
+  "analysis_success_rate_percent": 100.0,
+  "stall_threshold_s": 1,
+  "stall_count": 1,
+  "stall_gaps_ms": {
+    "count": 1,
+    "mean": 1842.487,
+    "median": 1842.487,
+    "p95": 1842.487,
+    "max": 1842.487
+  },
+  "interarrival_ms": {
+    "count": 564,
+    "mean": 106.045,
+    "median": 97.13,
+    "p95": 225.316,
+    "max": 1842.487
+  },
+  "jitter_ms": {
+    "count": 563,
+    "mean": 75.782,
+    "median": 34.54,
+    "p95": 219.704,
+    "max": 1840.442
+  },
+  "queue_delay_ms": {
+    "count": 565,
+    "mean": 14.099,
+    "median": 0.056,
+    "p95": 90.909,
+    "max": 288.636
+  },
+  "jpeg_decode_ms": {
+    "count": 565,
+    "mean": 2.881,
+    "median": 2.656,
+    "p95": 3.834,
+    "max": 59.929
+  },
+  "color_analysis_ms": {
+    "count": 565,
+    "mean": 36.383,
+    "median": 34.358,
+    "p95": 53.178,
+    "max": 98.935
+  },
+  "receiver_processing_ms": {
+    "count": 565,
+    "mean": 39.264,
+    "median": 37.037,
+    "p95": 58.263,
+    "max": 102.973
+  },
+  "palette_change_rgb": {
+    "count": 564,
+    "mean": 1.094,
+    "median": 1.0,
+    "p95": 2.236,
+    "max": 3.162
+  },
+  "connection_attempts": 1,
+  "disconnects": 0,
+  "notes": [
+    "Camera intentionally blocked; this is a black-frame robustness/failure-mode trial and must not be used as normal-scene network-performance data.",
+    "Latency metrics are laptop receiver-side decode/analysis timings.",
+    "The JPEG-only relay protocol has no glasses capture timestamp, so true camera-to-laptop latency is not reported.",
+    "Use a visible clock/flash test or add sender timestamps before making an end-to-end latency claim."
+  ]
+}

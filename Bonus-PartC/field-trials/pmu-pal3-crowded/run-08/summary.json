@@ -1,0 +1,31 @@
+{
+    "schema_version":  2,
+    "scenario":  "pmu-pal3-crowded",
+    "run":  "8",
+    "duration_s":  32.84,
+    "completed_requested_duration":  true,
+    "network_notes":  "PAL3.0 at PMU; unobstructed lounge scene; Air2 [Air2 serial redacted] to Pixel 5 [phone serial redacted].",
+    "metrics_source":  "Pixel relay frame counter plus Pixel wlan0 RX byte counter; no JPEG frames decoded or color-analyzed on laptop.",
+    "frame_counter_start":  18067,
+    "frame_counter_end":  18385,
+    "received_frames":  318,
+    "received_fps":  9.683,
+    "analyzed_frames":  null,
+    "analyzed_fps":  null,
+    "analysis_success_rate_percent":  null,
+    "wifi_rx_bytes_delta":  11122761,
+    "throughput_kbps":  2709.564,
+    "throughput_scope":  "Device-wide Pixel wlan0 RX; includes background traffic and is not camera-only throughput.",
+    "stall_count":  null,
+    "interarrival_ms":  null,
+    "jitter_ms":  null,
+    "receiver_processing_ms":  null,
+    "color_analysis_ms":  null,
+    "connection_attempts":  1,
+    "disconnects":  0,
+    "notes":  [
+                  "Pixel app displayed LIVE and Top 5 throughout this run; the laptop did not receive or analyze camera JPEGs.",
+                  "Only aggregate frame-counter endpoints were available; per-frame arrival timing and stalls are not measured.",
+                  "wlan0 byte deltas are device-wide and should not be interpreted as camera-only bandwidth."
+              ]
+}
