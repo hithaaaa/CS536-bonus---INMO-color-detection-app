@@ -9,8 +9,10 @@ final class ColorDetector {
     static final int COLOR_COUNT = 5;
     private static final int BINS = 4096;
     private static final int REGION_DISTANCE_SQUARED = 4900;
+    private static final int MIN_TONE_DISTANCE_SQUARED = 1600;
     private static final int MIN_REGION_SAMPLES = 12;
-    private static final int MAX_REGIONS = 8;
+    // Outline only the largest connected area of the selected color.
+    private static final int MAX_REGIONS = 1;
 
     static final class Tone {
         final int red, green, blue, percent;
@@ -47,17 +49,17 @@ final class ColorDetector {
     final int width, height;
     final Tone[] palette;
     private final int columns, rows, step;
-    private final int[] pixels;
+    private final int[] labels; // palette index of each sample
 
     private ColorDetector(int width, int height, int columns, int rows, int step,
-                          Tone[] palette, int[] pixels) {
+                          Tone[] palette, int[] labels) {
         this.width = width;
         this.height = height;
         this.columns = columns;
         this.rows = rows;
         this.step = step;
         this.palette = palette;
-        this.pixels = pixels;
+        this.labels = labels;
     }
 
     // Preserve the glasses app's NV21 sampling and 4-bit RGB histogram.
@@ -90,31 +92,87 @@ final class ColorDetector {
             }
         }
 
-        Tone[] palette = new Tone[COLOR_COUNT];
-        for (int rank = 0; rank < COLOR_COUNT; rank++) {
+        // Seed the palette with the most common histogram bins, skipping near-duplicate
+        // shades so the five swatches are distinct colors.
+        int[][] seeds = new int[COLOR_COUNT][];
+        int found = 0;
+        while (found < COLOR_COUNT) {
             int best = 0;
             for (int bin = 1; bin < BINS; bin++) {
                 if (counts[bin] > counts[best]) best = bin;
             }
             int count = counts[best];
             if (count == 0) break;
-            palette[rank] = new Tone(reds[best] / count, greens[best] / count,
-                    blues[best] / count, count, pixels.length);
             counts[best] = 0;
+            int[] seed = {reds[best] / count, greens[best] / count, blues[best] / count};
+            boolean distinct = true;
+            for (int i = 0; i < found && distinct; i++) {
+                distinct = distanceSquared(seeds[i], seed[0], seed[1], seed[2]) >= MIN_TONE_DISTANCE_SQUARED;
+            }
+            if (distinct) seeds[found++] = seed;
         }
-        return new ColorDetector(width, height, columns, rows, step, palette, pixels);
+
+        // Assign every sample to its nearest seed so each percentage is the share of the
+        // whole frame closest to that swatch and the shares add up to 100%.
+        int[] nearest = new int[pixels.length];
+        int[] members = new int[found];
+        long[][] sums = new long[found][3];
+        for (int i = 0; i < pixels.length; i++) {
+            int color = pixels[i];
+            int red = color >> 16, green = color >> 8 & 255, blue = color & 255;
+            int best = 0;
+            for (int k = 1; k < found; k++) {
+                if (distanceSquared(seeds[k], red, green, blue)
+                        < distanceSquared(seeds[best], red, green, blue)) best = k;
+            }
+            nearest[i] = best;
+            members[best]++;
+            sums[best][0] += red;
+            sums[best][1] += green;
+            sums[best][2] += blue;
+        }
+        Integer[] order = new Integer[found];
+        for (int k = 0; k < found; k++) order[k] = k;
+        java.util.Arrays.sort(order, (a, b) -> members[b] - members[a]);
+        int[] rank = new int[found];
+        Tone[] palette = new Tone[COLOR_COUNT];
+        for (int r = 0; r < found; r++) {
+            int k = order[r];
+            rank[k] = r;
+            int count = Math.max(1, members[k]);
+            palette[r] = new Tone((int) (sums[k][0] / count), (int) (sums[k][1] / count),
+                    (int) (sums[k][2] / count), members[k], pixels.length);
+        }
+        for (int i = 0; i < nearest.length; i++) nearest[i] = rank[nearest[i]];
+        return new ColorDetector(width, height, columns, rows, step, palette, nearest);
+    }
+
+    private static int distanceSquared(int[] rgb, int red, int green, int blue) {
+        int dr = rgb[0] - red;
+        int dg = rgb[1] - green;
+        int db = rgb[2] - blue;
+        return dr * dr + dg * dg + db * db;
     }
 
     Box[] regions(Tone selected) {
-        boolean[] matches = new boolean[pixels.length];
-        for (int i = 0; i < pixels.length; i++) {
-            int color = pixels[i];
-            matches[i] = selected.distanceSquared(color >> 16, color >> 8 & 255, color & 255)
-                    <= REGION_DISTANCE_SQUARED;
+        // Match samples that belong to the current swatch closest to the selected color.
+        int target = -1;
+        int targetDistance = Integer.MAX_VALUE;
+        for (int k = 0; k < palette.length && palette[k] != null; k++) {
+            int distance = selected.distanceSquared(palette[k].red, palette[k].green, palette[k].blue);
+            if (distance < targetDistance) {
+                targetDistance = distance;
+                target = k;
+            }
+        }
+        if (target < 0 || targetDistance > REGION_DISTANCE_SQUARED) return new Box[0];
+        boolean[] matches = new boolean[labels.length];
+        for (int i = 0; i < labels.length; i++) {
+            matches[i] = labels[i] == target;
         }
         ArrayList<Box> regions = new ArrayList<>();
-        int[] queue = new int[pixels.length];
-        for (int start = 0; start < pixels.length; start++) {
+        int[] queue = new int[labels.length];
+        for (int start = 0; start < labels.length; start++) {
             if (!matches[start]) continue;
             int end = enqueue(start, matches, queue, 0);
             int left = columns, top = rows, right = 0, bottom = 0;
